@@ -48,6 +48,41 @@ module.exports = {
       }
     },
     {
+      method: "local.set",
+      params: {
+        port: "{{port}}"
+      }
+    },
+    {
+      // Run the temporary server in the background with its output in a log file,
+      // so its download progress does not fight with install-model.js in the terminal.
+      method: "shell.run",
+      params: {
+        shell: "bash",
+        venv: "env",
+        path: "app",
+        env: {
+          INVOKEAI_MULTIUSER: "false",
+          INVOKEAI_PORT: "{{local.port}}"
+        },
+        message: [
+          "{{platform === 'win32' ? 'env/Scripts/invokeai-web' : 'env/bin/invokeai-web'}} > ../install-server.log 2>&1 & echo invokeai-server-started; wait"
+        ],
+        on: [{
+          event: "/invokeai-server-started/",
+          done: true
+        }]
+      }
+    },
+    {
+      method: "shell.run",
+      params: {
+        message: [
+          "node install-model.js {{local.port}}"
+        ]
+      }
+    },
+    {
       method: "notify",
       params: {
         html: "App launched. Click 'start' to get started"
