@@ -34,7 +34,7 @@ module.exports = {
             default: true,
             icon: "fa-solid fa-rocket",
             text: "Open Web UI",
-            href: local.url,
+            href: local.url.replace("//127.0.0.1", "//localhost").replace("//0.0.0.0", "//localhost"),
           }, {
             icon: 'fa-solid fa-terminal',
             text: "Terminal",
